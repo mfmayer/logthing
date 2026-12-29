@@ -201,14 +201,17 @@ func printLogMsg(calldepth int, msg *logMsg) {
 		if msg.severity < SeverityNotApplied {
 			lg = *loggers[msg.severity]
 		}
-		_, file, line, ok := runtime.Caller(calldepth)
-		if !ok {
-			file = "???"
-			line = 0
-		} else {
-			file = filepath.Base(file)
+		var outputProperties []string
+		if config.includeCaller {
+			_, file, line, ok := runtime.Caller(calldepth)
+			if !ok {
+				file = "???"
+				line = 0
+			} else {
+				file = filepath.Base(file)
+			}
+			outputProperties = append(outputProperties, fmt.Sprintf("%v:%v", file, line))
 		}
-		outputProperties := []string{fmt.Sprintf("%v:%v", file, line)}
 		for outputProperty := range config.printOutputProperties {
 			if outputPropertyValue := msg.Property(outputProperty); outputPropertyValue != nil {
 				v := fmt.Sprintf("%v:%v", outputProperty, outputPropertyValue)

@@ -10,6 +10,7 @@ import (
 
 type configStruct struct {
 	logName               string
+	includeCaller         bool
 	logMaxSeverity        Severity
 	whitelistLogTypes     map[string]struct{}
 	whitelistProperties   map[string]struct{}
@@ -61,6 +62,9 @@ func initConfig() {
 	if config.logName == "" {
 		config.logName = "default"
 	}
+	includeCaller, err := strconv.ParseBool(os.Getenv("LOGTHING_INCLUDE_CALLER"))
+	// Keep the existing prefix unless explicitly disabled.
+	config.includeCaller = err != nil || includeCaller
 	if logMaxSeverity, err := strconv.Atoi(os.Getenv("LOGTHING_LOG_MAX_SEVERITY")); err == nil {
 		config.logMaxSeverity = Severity(logMaxSeverity)
 	}
@@ -75,6 +79,11 @@ func initConfig() {
 // ConfigLogName returns configured log name (LOGTHING_LOG_NAME)
 func ConfigLogName() string {
 	return config.logName
+}
+
+// ConfigIncludeCaller reports whether output includes the source file and line (LOGTHING_INCLUDE_CALLER).
+func ConfigIncludeCaller() bool {
+	return config.includeCaller
 }
 
 // ConfigLogMaxSeverity returns configured max severity for which log messages will be written (LOGTHING_LOG_MAX_SEVERITY)
