@@ -401,17 +401,21 @@ func (lm *logMsg) appendOutput(calldepth int, severity Severity, values ...inter
 	if !config.meetsPrintMaxSeverity(severity) && !config.isWhitelisted(lm.logMessageType) && !lm.whitelisted {
 		return
 	}
+	outputLines := []string{}
+	for _, value := range values {
+		lines := strings.Split(fmt.Sprint(value), "\n")
+		outputLines = append(outputLines, lines...)
+	}
+	if !config.includeCaller {
+		lm.output = append(lm.output, outputLines...)
+		return
+	}
 	_, file, line, ok := runtime.Caller(calldepth)
 	if !ok {
 		file = "???"
 		line = 0
 	} else {
 		file = filepath.Base(file)
-	}
-	outputLines := []string{}
-	for _, value := range values {
-		lines := strings.Split(fmt.Sprint(value), "\n")
-		outputLines = append(outputLines, lines...)
 	}
 	if len(outputLines) == 1 {
 		lm.output = append(lm.output, fmt.Sprintf("[%v:%v]: %v", file, line, outputLines[0]))

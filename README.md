@@ -65,6 +65,7 @@ Since logthing is meant for service logging and also credentials must be somehow
 | LOGTHING_WHITELIST_LOG_TYPES  | Messages that match any whitelisted log type (comma separated) are logged independent of their severity     |
 | LOGTHING_PRINT_MAX_SEVERITY   | Messages with severity <= LOG_OUTPUT_SEVERITY_MAX are directly printed to stdout / stderr                   |
 | LOGTHING_PRINT_PROPERTIES     | Message properties that match any give print property (comma separated) are printed with the message output |
+| LOGTHING_INCLUDE_CALLER       | Set to `false` to omit file names and line numbers from forwarded logs and console output. Defaults to `true`. |
 | LOGTHING_WHITELIST_PROPERTIES | If stated (not empty), only whitelisted properties will be logged                                           |
 
 #### Azure Montior

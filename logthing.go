@@ -12,6 +12,7 @@
 // LOGTHING_WHITELIST_LOG_TYPES  - Messages that match any whitelisted log type (comma separated) are logged independently of their severity
 // LOGTHING_WHITELIST_PROPERTIES - If not empty, only whitelisted properties (comma separated) are logged, also for whitelisted log types (type, timestamp, severity and output are always kept)
 // LOGTHING_PRINT_PROPERTIES     - Message properties that match any give print property (comma separated) are printed with the message output
+// LOGTHING_INCLUDE_CALLER       - Set to false to omit the source file and line from message output (default true)
 //
 // Note: Severity increases with lower values (SeverityEmergency: 0 ... SeverityTrace: 7)
 package logthing
